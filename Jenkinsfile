@@ -17,6 +17,8 @@ pipeline {
                     echo "Deploying application..."
 
                     docker compose down
+                    
+                    docker rm -f rabbitmq backend-container chat-app1 || true
 
                     docker compose up -d --build
                 '''
